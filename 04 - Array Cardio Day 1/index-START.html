@@ -38,15 +38,32 @@
     
     // Array.prototype.filter()
     // 1. Filter the list of inventors for those who were born in the 1500's
-
+    function filterFunc(val)
+    {
+        return val.year>=1500 && val.year<=1650;
+    }
+    //let filtered=inventors.filter((val)=>{return val.year>=1500 && val.year<=1650});
+    let filtered=inventors.filter(val=>val.year>=1500 && val.year<=1650);
+    console.log(filtered);
     // Array.prototype.map()
     // 2. Give us an array of the inventors first and last names
+    let fullName=inventors.map(names=>{return names.first.concat(" "+names.last)});
+    console.log(fullName);
+
+    //I can not believed that worked ^^^^^^^^ :O
 
     // Array.prototype.sort()
     // 3. Sort the inventors by birthdate, oldest to youngest
 
+    let order=inventors.sort((a,b)=>{return a.year-b.year});
+    console.log(order[0]);
+    //interesting code 
+
     // Array.prototype.reduce()
     // 4. How many years did all the inventors live all together?
+
+    let added=inventors.reduce((acc,cur)=>{return acc+(cur.passed - cur.year)},0);
+    console.log(added);
 
     // 5. Sort the inventors by years lived
 
